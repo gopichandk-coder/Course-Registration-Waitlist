@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "course-registration-waitlist"
+version = "0.1.0"
+description = "A bounded in-memory course registration and waitlist example"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+course-registration = "course_registration.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
