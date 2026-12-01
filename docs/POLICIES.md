@@ -28,4 +28,4 @@ Example: queue `[ineligible-B, eligible-C]` leaves both learners waiting. Eligib
 
 ## Active Project Policy
 
-This project uses the **Skip Policy**. Ineligible waitlisted learners remain waiting indefinitely and in their relative positions. They are never promoted. Direct enrollment of an ineligible learner is rejected whenever a seat is available.
+This project uses the **Skip Policy**. Ineligible learners are recorded on the waitlist, including when seats are available. They remain waiting indefinitely and in their relative positions, do not consume seats, and are never promoted unless their current learner record becomes eligible.

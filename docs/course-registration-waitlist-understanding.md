@@ -39,8 +39,8 @@ No frontend, catalog, payment, identity integration, multi-term system, deployme
 ## Confirmed rules and current decisions
 
 1. The offering prerequisite defaults to `C-101`.
-2. With an open seat, only a learner who completed the prerequisite may enroll.
-3. If full, learners may join the waitlist once; duplicate enrollment/waitlist requests do not create duplicate entries.
+2. With an open seat, eligible learners enroll. Ineligible learners are recorded on the waitlist and do not consume seats.
+3. Eligible or ineligible learners may join the waitlist once; duplicate enrollment/waitlist requests do not create duplicate entries.
 4. On drop, the service scans in waitlist order, skips ineligible learners without removing or reordering them, and promotes the first eligible learner.
 5. Ineligible waitlisted learners remain in the queue and are never promoted unless their current learner record becomes eligible.
 6. Each public operation uses the same offering-level `threading.RLock`; the capacity check and state mutation are performed within the lock.

@@ -24,8 +24,13 @@ class CourseOfferingTests(unittest.TestCase):
         ineligible = Learner("dave", frozenset(("C-102",)))
 
         self.assertEqual("enrolled", offering.enroll(eligible).status)
-        self.assertEqual("prerequisite_failed", offering.enroll(ineligible).status)
-        self.assertEqual(("alice",), offering.snapshot()["enrolled"])
+        result = offering.enroll(ineligible)
+        snapshot = offering.snapshot()
+
+        self.assertEqual("waitlisted", result.status)
+        self.assertEqual(("alice",), snapshot["enrolled"])
+        self.assertEqual(("dave",), snapshot["ineligible_waitlist"])
+        self.assertEqual(2, snapshot["open_seats"])
 
     def test_new_learner_can_enroll_when_prerequisite_is_met(self):
         offering = CourseOffering("C-201", 1, prerequisite_course="C-101")
@@ -36,7 +41,7 @@ class CourseOfferingTests(unittest.TestCase):
         self.assertEqual("enrolled", result.status)
         self.assertEqual(("new-learner",), offering.snapshot()["enrolled"])
 
-    def test_available_capacity_enrollment_and_prerequisite(self):
+    def test_available_capacity_enrolls_eligible_and_waitlists_ineligible(self):
         offering = CourseOffering("C-101", 2)
 
         eligible = offering.enroll(Learner("learner-1", True))
@@ -44,9 +49,11 @@ class CourseOfferingTests(unittest.TestCase):
 
         self.assertTrue(eligible.success)
         self.assertEqual("enrolled", eligible.status)
-        self.assertFalse(ineligible.success)
-        self.assertEqual("prerequisite_failed", ineligible.status)
+        self.assertTrue(ineligible.success)
+        self.assertEqual("waitlisted", ineligible.status)
         self.assertEqual(("learner-1",), offering.snapshot()["enrolled"])
+        self.assertEqual(("learner-2",), offering.snapshot()["ineligible_waitlist"])
+        self.assertEqual(1, offering.snapshot()["open_seats"])
 
     def test_full_course_waitlist_duplicate_and_full_capacity(self):
         offering = CourseOffering("C-101", 1)

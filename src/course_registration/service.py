@@ -69,7 +69,7 @@ class CourseOffering:
             self._learners[learner.learner_id] = learner
 
     def enroll(self, learner: Learner) -> RegistrationResult:
-        """Enroll when eligible and space exists, or waitlist when course is full."""
+        """Enroll an eligible learner with space; otherwise record the learner on the waitlist."""
         if not learner.learner_id:
             return RegistrationResult(False, "invalid_request", "learner_id must not be empty")
 
@@ -84,7 +84,12 @@ class CourseOffering:
 
             if len(self._enrolled) < self.capacity:
                 if not learner.has_completed(self.prerequisite_course):
-                    return RegistrationResult(False, "prerequisite_failed", "learner does not satisfy prerequisite")
+                    self._waitlist.append(learner.learner_id)
+                    return RegistrationResult(
+                        True,
+                        "waitlisted",
+                        "learner does not satisfy prerequisite; added to the ineligible waitlist",
+                    )
                 self._enrolled.append(learner.learner_id)
                 return RegistrationResult(True, "enrolled", "learner enrolled")
 

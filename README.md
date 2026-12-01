@@ -51,7 +51,7 @@ python -m unittest discover -s tests -v
 python -m course_registration.cli --offering C-201 --capacity 3
 ```
 
-Use `enroll <learner-id> [completed-course ...]`, `drop <learner-id>`, `status`, `counts`, `help`, and `exit`. Predefined demo learners have fixed completed-course sets; provide course IDs to enroll a new learner, for example `enroll new-learner C-101`. A learner without the required prerequisite is rejected while capacity is available. See [the manual test guide](docs/commands.md).
+Use `enroll <learner-id> [completed-course ...]`, `drop <learner-id>`, `status`, `counts`, `help`, and `exit`. Predefined demo learners have fixed completed-course sets; provide course IDs to enroll a new learner, for example `enroll new-learner C-101`. A learner without the prerequisite is added to the ineligible waitlist even when seats are available; waitlisting does not consume capacity. See [the manual test guide](docs/commands.md).
 
 ## Minimal API usage
 
@@ -67,7 +67,7 @@ print(offering.snapshot())
 
 ## Behavior and limitations
 
-An eligible learner can enroll while a seat is open. When full, eligible and ineligible learners may each join the waitlist once. Direct enrollment of an ineligible learner is rejected. Dropping an enrolled learner promotes the earliest eligible waitlisted learner; ineligible entries are skipped and retained in their relative queue positions.
+An eligible learner can enroll while a seat is open. Ineligible learners are recorded on the waitlist without consuming a seat, whether the offering is full or not. Dropping an enrolled learner promotes the earliest eligible waitlisted learner; ineligible entries are skipped and retained in their relative queue positions.
 
 The service uses an in-process `RLock` for atomic operations. Data is in-memory and lost on process exit; locking does not coordinate multiple processes or machines. There is no HTTP interface, database, authentication, payment, or course catalog.
 

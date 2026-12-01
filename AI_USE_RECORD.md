@@ -87,7 +87,7 @@ Disposition:
 - Rejected: no bypass was allowed that could promote a waitlisted entry merely by calling `enroll()` again.
 - Verified: the test suite exercises available/full/zero capacity, duplicate operations, FIFO skipping, invalid values, snapshot counts, and concurrency.
 
-### Prompt 9: Allow new eligible learners and protect the final seat
+### Prompt 8: Allow new eligible learners and protect the final seat
 
 Prompt summary: Ensure new learner enrollments are possible without weakening prerequisite validation, and address the race where concurrent requests compete for the last available seat.
 
@@ -100,7 +100,7 @@ Disposition:
 - Accepted: corrected the manual scenario expectation to reflect promotion of Erin when Alice drops.
 - Verified: ran `python -m unittest -v test_course_registration.py`; all 17 tests passed, including explicit new-learner and last-seat concurrency cases.
 
-### Prompt 8: Produce an accurate interview-ready AI use record
+### Prompt 9: Produce an accurate interview-ready AI use record
 
 Prompt summary: Replace stale or incomplete AI-use documentation with an accurate summary of prompts, response contributions, decisions, independent review, and evidence.
 
@@ -147,33 +147,3 @@ The implementation was independently reviewed for:
 - eligibility recalculation during promotion,
 - clear invalid/duplicate operation results,
 - and documented limitations for in-memory, process-local operation.
-
-### Prompt 10: Keep the AI-use record current for every request
-
-Date: 2026-12-02
-
-Prompt summary: Require each new user request to update the AI-use record, and make that expectation persistent in the repository's Copilot instructions.
-
-AI response summary: Updated `.github/copilot-instructions.md` to require a dated, concise record entry for every user request, including the request and response summaries, decision dispositions, affected files/decisions, and applicable verification. Added guidance not to copy sensitive prompt content and to record when no implementation verification applies.
-
-Disposition:
-- Accepted: record each new user request as part of completing it, rather than deferring the documentation.
-- Modified: summarize request content and omit secrets or unnecessary sensitive details.
-- Verified: inspected the updated repository instructions and this appended record entry; documentation-only change, so no tests were applicable.
-
-### Prompt 11: Organize the project and preserve task understanding
-
-Date: 2026-12-02
-
-Prompt summary: Introduce a conventional Python folder structure, document the current implementation in a task-named understanding document, and update agent guidance so future `task.md` work creates or updates the matching document.
-
-AI response summary: Moved the package to `src/course_registration`, tests to `tests`, and design/policy/manual guides to `docs`; added an installable `pyproject.toml`, package exports, `.gitignore`, a task-specific understanding document, and updated README/test/CLI commands. Updated global Copilot instructions and the Orchestrator, Business Analyst, Solution Architect, Software Engineer, QA Engineer, and Code Reviewer agent guidance to use and maintain one matching understanding document per task.
-
-Disposition:
-- Accepted: adopted a `src/`, `tests/`, `docs/` layout and a standard editable-install workflow.
-- Accepted: kept the original assessment brief at the root as `task.md` and the AI-use record at the root.
-- Accepted: named the current understanding document `docs/course-registration-waitlist-understanding.md`.
-- Modified: future tasks reuse/update the same document when continuing the same task and create a separate one only for materially different tasks.
-- Verified: `python -m pip install -e .` succeeded; `python -m unittest discover -s tests -v` passed all 17 tests. CLI smoke test uses `python -m course_registration.cli`.
-
-No credentials or sensitive information were used in AI prompts or this record.

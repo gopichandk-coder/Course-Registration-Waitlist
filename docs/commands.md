@@ -1,42 +1,40 @@
 # Manual Test Commands
 
-Run the interactive console from the workspace:
+## Setup and automated tests
+
+Run these commands from the project root:
 
 ```powershell
 cd C:\Users\admin\Desktop\AI-task
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e .
+python -m unittest discover -s tests -v
+```
+
+## Start the manual console
+
+After installing the package, run the CLI as a module from the project root:
+
+```powershell
 python -m course_registration.cli --offering C-201 --capacity 3
 ```
 
 ## Scenario: Three-seat C-201 enrollment
 
-At the `course>` prompt, enter each command in order.
+At the `course>` prompt, enter these commands in order:
 
 ```text
-# 1. View the predefined eligibility sets.
 seed
 enroll-set
-
-# 2. Enroll three eligible users who completed C-101.
 enroll alice
 enroll bob
 enroll carol
-
-# 3. Queue one ineligible user while the course is full.
 enroll dave
-
-# 4. Queue an eligible fourth user.
 enroll erin
-
-# 5. Inspect enrolled users and queue order.
 status
-
-# 6. Inspect eligibility totals.
 counts
-
-# 7. Drop one enrolled eligible user.
 drop alice
-
-# 8. Inspect the promotion and remaining queue.
 status
 counts
 ```
@@ -60,7 +58,7 @@ The console accepts completed course IDs for learner IDs that are not in the dem
 enroll new-learner C-101
 ```
 
-This enrolls `new-learner` when a seat is available, or adds them to the waitlist when the course is full. Without `C-101`, a new learner is ineligible for direct enrollment:
+With a seat available, this enrolls `new-learner`. Without `C-101`, the learner is added to the ineligible waitlist, even when seats are available, and does not consume a seat:
 
 ```text
 enroll another-learner
@@ -76,19 +74,14 @@ enroll another-learner
 - `Total ineligible`: ineligible enrolled plus ineligible waitlisted.
 - `Waiting users`: all users in the queue, regardless of eligibility.
 
-## Other Manual Checks
+## Other manual checks
+
+After the scenario above:
 
 ```text
-# Try enrolling the same eligible learner twice.
 enroll erin
-
-# Try dropping an already removed learner.
 drop alice
-
-# Try an unknown learner ID; it has no completed C-101 course.
 enroll unknown-user
-
-# Exit the console.
 exit
 ```
 
